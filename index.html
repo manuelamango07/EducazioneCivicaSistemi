@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <link rel="stylesheet" href="style.css">
+    <title>Educazione Civica</title>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>CYBERSECURITY E RISCHI ONLINE</h1>
+    </div>
+
+    <div class="container">
+
+      <div class="sidebar">
+    <h2>Indice:</h2>
+    <ul>
+        <li><a href="#intro">INTRODUZIONE</a></li>
+        <li><a href="#cia">Cybersecurity e Modello CIA</a></li>
+        <li><a href="#vulnerabilita">Vulnerabilità ed Incidenti</a></li>
+        <li><a href="#malware">Malware</a></li>
+        <li><a href="#virus">Virus</a></li>
+        <li><a href="#worm">Worm</a></li>
+        <li><a href="#trojan">Trojan</a></li>
+        <li><a href="#ransomware">Ransomware</a></li>
+        <li><a href="#spyware">Spyware</a></li>
+        <li><a href="#rootkit">Rootkit</a></li>
+        <li><a href="#adware">Adware</a></li>
+        <li><a href="#keylogger">Keylogger</a></li>
+        <li><a href="#attacchi">Tipi di attacchi</a></li>
+        <li><a href="#ddos">DDos</a></li>
+        <li><a href="#syn">SYN Flood</a></li>
+        <li><a href="#ip">IP Spoofing</a></li>
+        <li><a href="#man">Man in the Middle</a></li>
+        <li><a href="#tear">Teardrop</a></li>
+        <li><a href="#difesa">Come difenderci?</a></li>
+        <li><a href="#firewall">Firewall</a></li>
+        <li><a href="#antivirus">Antivirus</a></li>
+        <li><a href="#honeypot">Honeypot</a></li>
+        <li><a href="#segmentazione">Segmentazione di Rete</a></li>
+        <li><a href="#aggiornamenti">Aggiornamenti Costanti</a></li>
+        <li><a href="#siem">SIEM, SOC e CERT</a></li>
+        <li><a href="#incident">Incident Response</a></li>
+        <li><a href="#nist">NIST Cybersecurity Framework</a></li>
+    </ul>
+</div>
+
+        <div class="content">
+
+            <div class="intro" id="intro">
+                <h4>INTRODUZIONE</h4>
+
+                <p>La crescente digitalizzazione nel mondo intero, ha fatto in modo che aumentassero vertiginosamente i rischi per la sicurezza dei dati e delle infrastrutture di rete: tutto ciò, ha reso fondamentale il conseguente incremento della cybersecurity per quanto riguarda la sicurezza informatica, sia a livello tecnico, che culturale</p>
+                <p>Basti pensare ad alcuni avvenimenti accaduti non troppi anni fa</p>
+                <p>Il primo nel 2010, quando il malware Stuxnet colpì l’impianto nucleare in Iran di Natanz sfruttando le falle di sicurezza nel suo sistema informativo anche non essendo connesso ad internet</p>
+                <p>Poi, nel 2017 col ransomware WannaCry che colpì i dispositivi di tutto il mondo e che mise in crisi i sistemi da ogni parte del globo, scoprendo poi in seguito che si sarebbero potuti limitare gli effetti se solo si fosse conosciuto meglio il pericolo</p>
+                <p>Il più recente invece nel 2021, quando i sistemi informatici della regione Lazio vennero colpiti anch’essi da un ransomware rendendo impossibile l’utilizzo dei servizi disposti dal sito del CED (Centro Elaborazione Dati) in piena pandemia</p>
+                <p>Questi tre esempi, sono solo una minuscola parte dei rischi reali che ogni giorno milioni di persone e di aziende corrono navigando in rete. È importante conoscerli per poterli prevenire e difenderci e in questa breve ricerca si tenterà di rendere il tutto più semplice e chiaro possibile</p>
+            </div>
+
+            <div class="cybersecurity_cia" id="cia">
+                <h4>Cybersecurity e Modello CIA</h4>
+
+                <img src="triade-CIA.webp" alt="Modello CIA">
+
+                <p>Con <b>“cybersecurity”</b>, si intende l’insieme di regole, tecnologie, processi e buone pratiche utilizzate per proteggere i sistemi di rete dagli attacchi informatici</p>
+                <p>Il termine “cyber” indica infatti tutto ciò che riguarda reti, ambienti digitali e virtuali</p>
+                <p>La sicurezza informatica, si basa sul modello CIA contenente 3 pilastri fondamentali:</p>
+                <ul>
+                    <li><strong>Confidenzialità</strong>= basata sulla riservatezza dei dati e della loro protezione ad accessi non autorizzati</li>
+                    <li><b>Integrità</b>= protezione da modifiche non autorizzate che possano variarne il contenuto in qualsiasi maniera</li>
+                    <li><b>Disponibilità</b>= garantisce l’accesso ai dati ogni qual volta che venga ritenuto necessario</li>
+                </ul>
+                <p>Al modello CIA però, si potrebbero aggiungere anche le voci:</p>
+                <ul>
+                    <li><b>Autenticazione</b>= dove viene garantito che gli utenti che interagiscono con determinate informazioni siano effettivamente chi dichiarano di essere</li>
+                    <li><b>Autorizzazione</b>= fa in modo che determinati tipi di azioni vengano effettuate solo da utenti autorizzati</li>
+                    <li><b>Non Ripudio</b>= una volta effettuata un’azione in rete, l’utente non può negare di averla eseguita</li>
+                </ul>
+                <p>Il modello CIA, diventa quindi una vera e propria “stella” della sicurezza informatica</p>
+
+            </div>
+
+            <div class="vulnerabilita_incidenti" id="vulnerabilita">
+                <h4>Vulnerabilità ed Incidenti</h4>
+
+                <p>In ambito di cybersecurity, è fondamentale individuare e comprendere quali e cosa siano le <b>debolezze</b> e le <b>vulnerabilità</b> di un sistema informatico poiché rappresentano la porta d’accesso per la compromissione dei dati e delle reti.</p>
+                <p>Questi due termini, sono simili ma non identici:</p>
+                <ul>
+                    <li><b>Debolezza</b>= corrisponde al punto debole del sistema, di un programma, ma anche del comportamento umano; un vero e proprio difetto degli stessi. </li>
+                    <li><b>Vulnerabilità</b>= si può definire come una debolezza specifica che può essere sfruttata da un’attacante per infliggere danni alle vittime</li>
+                </ul>
+                <p>Per fare un esempio, la porta di casa che viene lasciata aperta corrisponde a una debolezza. Questa debolezza, diventa una vulnerabilità sfruttabile dal ladro che desidera rubare informazioni o oggetti sensibili</p>
+                <p>Queste falle di sistema, possono diventare dei veri e propri eventi che rischiano di compromettere la sicurezza dell’intera infrastruttura causando dei veri e propri “incidenti informatici”</p>
+                <p>Gli incidenti, in ambito informatico, sono infatti eventi imprevisti che alterano il corretto funzionamento di un sistema mettendo a rischio la riservatezza, l’integrità o la disponibilità dei dati come per esempio attacchi hacker, infezione da malware o blocchi di un servizio</p>
+            
+                <img src="articolo furto informatico.jpg">
+            </div>
+
+            <div class="malware" id="malware">
+                <h4>Malware</h4>
+
+                <p>Un <b>malware</b> (abbreviazione di “malicious software”), è un programma creato appositamente ed unicamente per danneggiare, spiare o prendere il controllo di apparecchi elettronici come smartphone o pc senza il consenso dell’utente attaccato.</p>
+                <p>Un malware può agire in diversi modi in base alla tipologia e alla sua natura. Alcune caratteristiche comuni, sono il furto di informazioni personali, rallentamenti o blocchi dei dispositivi, cancellazione o modifica di file e spionaggio a distanza delle macchine colpite</p>
+                <p>Alcuni degli esempi di malware più usati in internet sono:</p>
+                <ul>
+                    <li>Virus</li>
+                    <li>Worm</li>
+                    <li>Trojan</li>
+                    <li>Ransomware</li>
+                    <li>Spyware</li>
+                    <li>Rootkit</li>
+                    <li>Adware</li>
+                    <li>Keylogger</li>
+                </ul>
+                <p>Un codice malware, è strutturato in una maniera ben precisa dove ogni parte esegue una funzione specifica per il corretto funzionamento</p>
+                <ul>
+                    <li><b>Vettore di infezione</b>= modo con cui il malware entra nel sistema grazie ad email, chiavette USB, download o siti compromessi</li>
+                    <li><b>Meccanismo di attivazione</b>= condizione che avvia il malware come l’apertura di un file o di un programma o addirittura l’apertura in una data prestabilita</li>
+                    <li><b>Modulo di propagazione</b>= tipico di virus e worm, diffonde il malware ad altri file, dispositivi e reti</li>
+                    <li><b>Payload</b>= codice malevolo, nonché la parte principale di tutto il malware che procura danni all’intero sistema</li>
+                    <li><b>Meccanismo di occultamento</b>= nasconde il malware e ne rende difficile il rilevamento. Potrebbe camuffarsi come file legittimo nascondendo la sua vera natura</li>
+                    <li><b>Meccanismo di controllo</b>= facoltativo, permette all’attaccante di comunicare col malware per controllarlo a distanza</li>
+                </ul>
+            </div>
+
+            <div class="virus" id="virus">
+                <h4>Virus</h4>
+
+                <p>Un <b>virus informatico</b>, è un tipo di malware che ha come caratteristica specifica quella di attaccarsi a un file o a un programma legittimo replicandosi e diffondendosi ad altri file e sistemi. In genere, viene attivato quando l’utente esegue il programma contaminato</p>
+                <p>Nello specifico esegue queste 4 fasi:</p>
+                <ol>
+                    <li>Infetta il programma/file ospite</li>
+                    <li>Si attiva quando il programma/file viene eseguito o aperto</li>
+                    <li>Cerca altri file da infettare e diffondersi</li>
+                    <li>Esegue lo scopo per cui è stato creato </li>
+                </ol>
+                <p>Le azioni comuni possono essere la cancellazione di file, rallentamento del sistema, furto di dati, apertura di backdoor e disattivazione delle protezioni di sicurezza</p>
+                <p>Questo è un classico esempio in java scritto in pseudocodice per capire meglio il funzionamento e il suo meccanismo:</p>
+            
+                <pre>
+                    <code class="language-css">
+    public class VirusDemo {
+
+    // Attivazione
+    public static void activate() {
+        System.out.println("Virus attivato...");
+    }
+
+    // Ricerca dei file bersaglio
+    public static String[] searchFiles() {
+        String[] files = {"file1.exe", "file2.exe", "file3.exe"};
+        return files;
+    }
+
+    // Simulazione dell'infezione
+    public static void infect(String[] files) {
+        for (String file : files) {
+            System.out.println("Infezione del file: " + file);
+        }
+    }
+
+    // Payload (azione finale)
+    public static void payload() {
+        System.out.println("Esecuzione del payload...");
+    }
+
+    // Flusso principale
+    public static void main(String[] args) {
+        activate();
+        String[] targetFiles = searchFiles();
+        infect(targetFiles);
+        payload();
+    }
+}
+                    </code>
+                </pre>
+            </div>
+
+            <div class="worm" id="worm">
+                <h4>Worm</h4>
+
+                <p>Un <b>worm</b> è un tipo di malware che si replica e si diffonde all’interno di un sistema. La differenza con i virus, sta nel fatto che non necessita di un “ospite” o dell’intervento di un utente</p>
+                <p>Funziona così:</p>
+                <ol>
+                    <li>Entra nel sistema tramite vulnerabilità di rete, porte aperte o servizi non aggiornati</li>
+                    <li>Scansiona gli indirizzi IP o sistemi collegati per trovare nuovi bersagli vulnerabili da infettare nella rete</li>
+                    <li>Si propaga copiandosi da solo su altri dispositivi</li>
+                    <li>In alcuni casi si attiva subito, in altri aspetta una determinata condizione</li>
+                    <li>Esegue l’azione dannosa (payload) che rallenta la rete, installa altri malware e modifica dati</li>
+                </ol>
+                <p>Alcuni possono collegarsi a server esterni per ricevere istruzioni dall’attaccante e scaricare altro codice malevolo</p>
+            
+                <pre>
+                    <code class="language-css">
+import java.util.ArrayList;
+import java.util.List;
+
+public class WormDemo {
+
+    // Simula una rete di dispositivi
+    static List<String> network = new ArrayList<>();
+
+    static {
+        network.add("PC-1 (vulnerabile)");
+        network.add("PC-2 (sicuro)");
+        network.add("PC-3 (vulnerabile)");
+        network.add("PC-4 (vulnerabile)");
+    }
+
+    // Fase di scansione: cerca sistemi vulnerabili
+    public static List<String> scanNetwork() {
+        List<String> targets = new ArrayList<>();
+
+        for (String device : network) {
+            if (device.contains("vulnerabile")) {
+                targets.add(device);
+            }
+        }
+
+        return targets;
+    }
+
+    // Fase di propagazione: "infetta" i target
+    public static void propagate(List<String> targets) {
+        for (String target : targets) {
+            System.out.println("Worm si replica e infetta: " + target);
+        }
+    }
+
+    // Payload (azione finale simulata)
+    public static void payload() {
+        System.out.println("Esecuzione payload: rallentamento rete simulato...");
+    }
+
+    public static void main(String[] args) {
+        System.out.println("Worm attivato...\n");
+
+        List<String> targets = scanNetwork();
+        propagate(targets);
+        payload();
+    }
+}
+                    </code>
+                </pre>
+            </div>
+
+            <div class="trojan" id="trojan">
+                <h4>Trojan</h4>
+
+                <p>Il <b>trojan</b> è un tipo di malware che si nasconde dentro un programma apparentemente innocuo per ingannare l’utente. La caratteristica principale è che a differenza di worm e virus, non si replica da solo: punta a far installare volontariamente il file infetto, proprio come un vero e proprio cavallo di Troia dove l’elemento chiave è costituito dal travestimento</p>
+                <p>In genere, si occupa di rubare informazioni sensibili come password e dati, aprire backdoor e controllare il dispositivo a distanza</p>
+                <ol>
+                    <li>Arriva all’utente mascherato da app falsa scaricata da internet, tramite un allegato email o programmi crackati</li>
+                    <li>Come la maggior parte dei malware, entra in gioco quando si apre il file infetto o si esegue l’applicazione</li>
+                    <li>Esegue la propria azione dannosa</li>
+                    <li>Facoltativamente comunica a distanza per ricevere informazioni dall’attaccante</li>
+                    <li>Attiva sistemi di occultamento per non farsi riconoscere disattivando antivirus, restando nascosto in background ed apparendo come software legittimo</li>
+                </ol>
+
+                <pre>
+                    <code class="language-css">
+    public class TrojanDemo {
+
+    // Fase di inganno: programma apparentemente legittimo
+    public static void fakeProgram() {
+        System.out.println("Avvio del programma... tutto normale 😊");
+    }
+
+    // Fase nascosta: payload del Trojan
+    public static void hiddenPayload() {
+        System.out.println("ATTENZIONE: accesso ai dati sensibili in corso...");
+        System.out.println("Invio password al server remoto (simulato)...");
+    }
+
+    // Simulazione comunicazione con attaccante
+    public static void communicationModule() {
+        System.out.println("Connessione a server remoto per comandi...");
+    }
+
+    public static void main(String[] args) {
+
+        // L'utente esegue il programma pensando sia sicuro
+        fakeProgram();
+
+        // Il Trojan si attiva in background
+        System.out.println("\n[Processo nascosto attivato]\n");
+
+        hiddenPayload();
+        communicationModule();
+    }
+}
+                    </code>
+                </pre>
+            </div>
+
+            <div class="ransomware" id="ransomware">
+                <h4>Ransomware</h4>
+
+                <p>Il <b>ransomware</b> è un tipo di malware che blocca o cifra i file di un sistema e richiede un riscatto (ransom) per poterli ripristinare. La caratteristica interessante, è che non distrugge subito i dati, li rende però inaccessibili all’utente colpito costringendo la vittima a pagare per poterne usurfruire nuovamente</p>
+                <p>Quando entra all’interno del computer, cifra i file come documenti, video, immagini usando algoritmi di crittografia rendendoli illegibili senza una chiave d’accesso. In alternativa, blocca l’intero dispositivo fino al pagamento (spesso in criptovalute) spiegando poi come agire per recuperare i file</p>
+                <p>Il pagamento però, non garantisce il recupero dei dati presi in ostaggio colpendo quindi informazioni importanti per aziende ed utenti. Spesso, causa la perdita permanente degli stessi in caso di assenza di backup diffondendosi in modo capillare nelle reti colpite</p>
+                <p>Generalmente, comunica con un server remoto per ricevere le chiavi di cifratura e istruzioni su come proseguire</p>
+            
+                <pre>
+                    <code class="language-css">
+import java.util.HashMap;
+import java.util.Map;
+
+public class RansomwareDemo {
+
+    // Simulazione file del sistema
+    static Map<String, String> files = new HashMap<>();
+
+    static {
+        files.put("documento.txt", "Contenuto importante");
+        files.put("foto.jpg", "Immagine personale");
+        files.put("tesina.docx", "Tesina scolastica");
+    }
+
+    // Simula cifratura (blocco dei file)
+    public static void encryptFiles() {
+        for (String file : files.keySet()) {
+            files.put(file, "FILE CIFRATO 🔒");
+            System.out.println("Cifrato: " + file);
+        }
+    }
+
+    // Simula richiesta di riscatto
+    public static void ransomNote() {
+        System.out.println("\nI tuoi file sono stati cifrati!");
+        System.out.println("Paga il riscatto per recuperarli (SIMULAZIONE)");
+    }
+
+    public static void main(String[] args) {
+        System.out.println("Ransomware attivato...\n");
+
+        encryptFiles();
+        ransomNote();
+    }
+}
+                    </code>
+                </pre>
+            </div>
+
+            <div class="spyware" id="spyware">
+                <h4>Spyware</h4>
+
+                <p>Lo <b>spyware</b>, è un tipo di malware utilizzato per spiare l’attività dell’utente e raccogliere informazioni senza che se ne accorga. L’obiettivo principale, è quello di non danneggiare il sistema in modo diretto: il suo unico scopo è rubare dati sensibili come password, dati bancari, cronologia di navigazione, email, messaggi o qualunque altra tipologia di informazioni personali</p>
+                <p>A differenza degli sltri tipi di malware, lo spyware agisce silenziosamente cercando di rimanere invisibile per il maggior tempo possibile</p>
+                <ol>
+                    <li>Si inserisce all’interno di software gratuiti, allegati email ingannevoli o siti compromessi</li>
+                    <li>Si attiva quando viene eseguito il programma o all’avvio del sistema</li>
+                    <li>Raccoglie credenziali, abitudini di utilizzo e dati personali</li>
+                    <li>Invia i dati raccolti a un server controllato dall’attaccante</li>
+                    <li>Lavora in background cercando di rimanere invisibile mimetizzandosi tra i normali processi</li>
+                </ol>
+
+                <pre>
+                    <code>
+    public class SpywareDemo {
+
+    // Simula raccolta dati
+    public static void collectData() {
+        System.out.println("Raccolta password...");
+        System.out.println("Raccolta cronologia browser...");
+    }
+
+    // Simula invio dati
+    public static void sendData() {
+        System.out.println("Invio dati al server remoto...");
+    }
+
+    // Programma apparentemente normale
+    public static void normalProgram() {
+        System.out.println("Applicazione avviata correttamente.");
+    }
+
+    public static void main(String[] args) {
+        normalProgram();
+
+        System.out.println("\n[Spyware attivo in background]\n");
+
+        collectData();
+        sendData();
+    }
+}
+                    </code>
+                </pre>
+            </div>
+
+            <div class="rootkit" id="rootkit">
+                <h4>Rootkit</h4>
+
+                <p>Il <b>rootkit</b> è progettato per ottenere il controllo nascosto di un sistema, spesso con privilegi elevati come quello di amministratore o “root” mantenendo nel tempo questa posizione di controllo senza essere rilevato</p>
+                <p>Non si preoccupa di danneggiare o rubare dati nell’immediato, ma cerca di restare invisibile e garantire l’accesso continuo dell’attaccante all’interno del dispositivo vittima</p>
+                <p>Funziona così:</p>
+                <ol>
+                    <li>Entra tramite vulnerabilità del sistema operativo, trojan o exploit di sicurezza (software che sfrutta bug e vulnerabilità per accedere illecitamente al sistema compromettendone il corretto funzionamento)</li>
+                    <li>Cerca di ottenere i permessi di amministratore e modifica parti del sistema operativo</li>
+                    <li>Si nasconde all’interno di file, processi e connessioni impedendo la rilevazione di antivirus e alterando il normale comportamento del sistema operativo</li>
+                    <li>Si connette con l’attaccante inviando informazioni e ricevere ed eseguire comandi</li>
+                    <li>Persiste nel tempo, resistendo quindi a riavvii del sistema, aggiornamenti e controlli</li>
+                </ol>
+
+                <pre>
+                    <code class="language-css">
+    public class RootkitDemo {
+
+    // Simula acquisizione privilegi
+    public static void gainPrivileges() {
+        System.out.println("Ottenimento privilegi di sistema...");
+    }
+
+    // Simula occultamento
+    public static void hide() {
+        System.out.println("Nascondo processi e file dal sistema...");
+    }
+
+    // Simula controllo remoto
+    public static void remoteAccess() {
+        System.out.println("Connessione remota attiva per l'attaccante...");
+    }
+
+    public static void main(String[] args) {
+        System.out.println("Rootkit installato...\n");
+
+        gainPrivileges();
+        hide();
+        remoteAccess();
+
+        System.out.println("\nSistema compromesso ma apparentemente normale.");
+    }
+}
+                    </code>
+                </pre>
+            </div>
+
+            <div class="adware" id="adware">
+                <h4>Adware</h4>
+
+                <p>Un <b>adware</b> è un tipo di malware che ha come scopo principale quello di intasare l’utente con pubblicità indesiderata e persistente, spesso in modo continuo ed invasivo. Molte volte, è legato a software messi gratuitamente in rete e viene installato senza che l’utente riesca pienamente a comprenderne le conseguenze</p>
+                <p>A prima vista potrebbe sembrare meno pericoloso degli altri attacchi esaminati fino ad ora, ma la consistente quantità di annunci, può compromettere le prestazioni del sistema rallentandolo considerevolmente ed influenzando la privacy e la sicurezza di navigazione</p>
+                <ol>
+                    <li>Entra nel sistema tramite freeware (software gratuito) con pubblicità integrata. Spesso questi software sono integrati ad altri programmi (bundle). Capita che si inseriscano nel sistema durante l’installazione di un software cliccando semplicemente sulla voce “avanti”</li>
+                    <li>Può partire all’accensione del sistema operativo, all’avvio di un programma o partire automaticamente in background</li>
+                    <li>Mostra pop-up, banner ed annunci continui reindirizzando a siti web pubblicitari e rendendo impossibile la navigazione</li>
+                    <li>Parecchi adware moderni includono anche sistemi di tracciamento che rilevano la cronologia per creare pubblicità personalizzate e venderle a terzi</li>
+                </ol>
+
+                <pre>
+                    <code class="language-css">
+    public class AdwareDemo {
+
+    // Avvio del browser o programma
+    public static void start() {
+        System.out.println("Applicazione avviata...");
+    }
+
+    // Modulo pubblicitario
+    public static void showAds() {
+        System.out.println("POP-UP: Offerta speciale!");
+        System.out.println("BANNER: Scarica ora il gioco gratuito!");
+        System.out.println("REINDIRIZZAMENTO a sito pubblicitario...");
+    }
+
+    // Modulo di tracciamento dati
+    public static void tracking() {
+        System.out.println("Raccolta dati: siti visitati, ricerche, click...");
+    }
+
+    // Persistenza nel sistema
+    public static void persistence() {
+        System.out.println("Adware attivo in background all'avvio del sistema...");
+    }
+
+    public static void main(String[] args) {
+        start();
+
+        System.out.println("\n[Adware attivo]\n");
+
+        showAds();
+        tracking();
+        persistence();
+    }
+}
+                    </code>
+                </pre>
+            </div>
+
+            <div class="keylogger" id="keylogger">
+                <h4>Keylogger</h4>
+
+                <p>Un <b>keylogger</b>, in ambito informatico, è un tipo di malware progettato con l’unico obiettivo di registrare tutto ciò che la vittima digita sulla tastiera, tutto all’insaputa dell’utente colpito</p>
+                <p>E’ uno dei malware più pericolosi per quanto riguarda la privacy poiché riesce registrare qualsiasi tipo di dato sensibile come password, dati bancari, carte di credito e messaggi personali</p>
+                <ol>
+                    <li>Una volta entrato nel sistema ed avviato il codice malevolo, il malware inizia a registrare tutto ciò che viene digitato in background</li>
+                    <li>Tramite cattura dei tasti premuti (key strokes), registra tutto ciò che viene scritto in tempo reale, distinguendo applicazioni e finestre attive</li>
+                    <li>I dati raccolti vengono archiviati in file nascosti nel sistema o in memoria temporanea</li>
+                    <li>Invia le informazioni tramite internet, server remoto o in modo periodico ed automatico</li>
+                    <li>SI nasconde tra processi del sistema riuscendo a non essere rilevato dagli antivirus lavorando in maniera continua e silenziosa</li>
+                </ol>
+
+                <pre>
+                    <code class="language-css">
+import java.util.ArrayList;
+import java.util.List;
+
+public class KeyloggerDemo {
+
+    static List<String> log = new ArrayList<>();
+
+    public static void captureKey(String key) {
+        log.add(key);
+        System.out.println("Tasto registrato: " + key);
+    }
+
+    public static void sendData() {
+        System.out.println("\nInvio dati al server remoto...");
+        System.out.println("Dati rubati: " + log);
+    }
+
+    public static void main(String[] args) {
+
+        System.out.println("Keylogger attivo...\n");
+
+        captureKey("H");
+        captureKey("e");
+        captureKey("l");
+        captureKey("l");
+        captureKey("o");
+
+        sendData();
+    }
+}
+                    </code>
+                </pre>
+            </div>
+
+            <div class="attacchi" id="attacchi">
+                <h4>Tipi di Attacchi</h4>
+                <img src="cyber.png">
+
+                <p>Oltre ai diversi tipi di malware, esistono altre tipologie di attacchi informatici che mettono a dura prova la sicurezza informatica sfruttando debolezze tecniche e vulnerabilità umane</p>
+                <p>Ogni tipo di attacco, in base al suo obiettivo, opera in maniera differente: alcuni mirano a sovraccaricare servizi, altri ad intercettare comunicazioni o mascherare l’identità di un’attaccante. E’ di fondamentale importanza conoscere queste tecniche per capire come difendersi e come poter rafforzare la sicurezza delle infrastrutture digitali</p>
+                <p>Alcune delle tipologie di attacchi informatici più usate sono:</p>
+                <ul>
+                    <li>DDoS </li>
+                    <li>SYN Flood </li>
+                    <li>IP Spoofing </li>
+                    <li>Man in the Middle </li>
+                    <li>Teardrop</li>
+                </ul>
+            </div>
+
+            <div class="ddos" id="ddos">
+                <h4>DDos</h4>
+
+                <p>Un attacco <b>DDos</b> (Distributed Denial of Service), è un assalto informatico coordinato, con l’unico scopo di rendere un sito, un server o un’infrastruttura di rete totalmente indisponibile ad un utente legittimo a causa dell’elevato traffico</p>
+                <p>Il DDos utilizza una potenza di fuoco distribuita rendendolo particolarmente complesso da contrastare</p>
+                <p>Quando viene sferrata questa tipologia di attacco, non viene usato un computer personale poichè verrebbe immediatamente rilevato e tracciato, ma una Botnet, una rete di dispositivi infetti sparsi per il mondo che obbediscono agli ordini dell’attaccante ad insaputa dei proprietari</p>
+                <p>Questi attacchi possono colpire diverse parti di una rete e possono essere:</p>
+                <ul>
+                    <li><b>Volumetrici</b>= puntano alla forza bruta con l’obiettivo di intasare la banda della vittima inviando una quantità di dati superiore a quella che è in grado di gestire</li>
+                    <li><b>Protocollo</b>= esauriscono le risorse di elaborazione di server o firewall sfruttando il modo con cui i dati vengono trasmessi ai dispositivi</li>
+                    <li><b>Livello applicativo</b>= non inviano grandi quantità di dati, ma simulano il comportamento umano per mandare in crash un server web (es. ricaricando continuamente una pagina)</li>
+                </ul>
+                <p>Principalmente, il DDos è un attacco di tipo politico ed economico usato per chiedere riscatti, mettere offline servizi governativi o fuori uso potenziali concorrenti economici o usare l’attacco come diversivo per un potenziale furto di dati</p>
+
+                <pre>
+                    <code class="language-css">
+    public class DDoSSimulation {
+
+    // Server simulato
+    public static void serverRequest(int clientId) {
+        System.out.println("Richiesta ricevuta dal client: " + clientId);
+    }
+
+    public static void main(String[] args) {
+
+        System.out.println("Simulazione DDoS avviata...\n");
+
+        // Simulazione di molti client che inviano richieste
+        for (int i = 1; i <= 20; i++) {
+            serverRequest(i);
+        }
+
+        System.out.println("\nServer sovraccaricato (simulazione)");
+    }
+}
+                    </code>
+                </pre>
+            </div>
+
+            <div class="syn" id="syn">
+                <h4>SYN Flood</h4>
+
+                <p>Il <b>SYN Flood</b> è un tipo di attacco informatico che si basa sullo sfruttamento di un punto debole durate una fase di connessione Internet standard</p>
+                <p>Per comprendere il funzionamento, bisogna capire come funziona un collegamento tra client e server tramite protocollo TCP con l’handshake a 3 vie:</p>
+                <ol>
+                    <li>Il client avvia un pacchetto SYN per chiedere l’apertura di una sessione</li>
+                    <li>Il server risponde al SYN ricevuto con una risposta SYN-ACK confermando la ricezione della richiesta e tenendo aperta una porzione della sua memoria in attesa del client</li>
+                    <li>Il client risponde con un pacchetto ACK per confermare e stabilire la connessione</li>
+                </ol>
+                <p>In un SYN Flood, l’attaccante invia una massiccia raffica di pacchetti SYN tramite indirizzi IP fasulli </p>
+                <ul>
+                    <li>Il server riceve le richieste e risponde col SYN-ACK</li>
+                    <li>Il server rimane in attesa dell’ultimo ACK per confermare l’apertura della sessione</li>
+                    <li>L’attaccante non invierà mai l’ACK</li>
+                </ul>
+                <p>Così facendo, il server si ritroverà con una moltitudine di connessioni “aperte a metà” esaurendo risorse e spazio disponibile nel suo buffer. Una volta pieno, non è più in grado di accettare ulteriori richieste, incluse quelle degli utenti legittimi</p>
+                
+                <pre>
+                    <code class="language-css">
+    public class SynFloodSimulation {
+
+    // Simula richiesta di connessione
+    public static void sendSYN(int clientId) {
+        System.out.println("Client " + clientId + " invia SYN");
+        System.out.println("Server risponde con SYN-ACK");
+        // ACK finale mancante (simulazione attacco)
+    }
+
+    public static void main(String[] args) {
+
+        System.out.println("Simulazione SYN Flood avviata...\n");
+
+        // Molte richieste incomplete
+        for (int i = 1; i <= 10; i++) {
+            sendSYN(i);
+            System.out.println("Connessione in attesa...\n");
+        }
+
+        System.out.println("Server pieno di connessioni incomplete (simulazione)");
+    }
+}
+                    </code>
+                </pre>
+            
+            </div>
+
+            <div class="ip" id="ip">
+
+                <h4>IP Spoofing</h4>
+
+                <p>L’<b>IP Spoofing</b>, è una tecnica di manipolazione informatica in cui un attaccante crea pacchetti IP con un indirizzo mittente falso facendo credere al sistema ricevente che il pacchetto provenga da una fonte fidata o diversa da quella reale</p>
+                <p>Ogni pacchetto inviato contiene un’header con diverse informazioni tra cui l’indirizzo IP del mittente. In un attacco di spoofing, l’attaccante modifica l’header tramite strumenti software</p>
+                <p>Esistono due scenari disponibili riguardo l’attacco che può essere:</p>
+                <ul>
+                    <li><b>Non collaborativo</b>= l’attaccante invia pacchetti senza poter vedere le risposte poiché spedite dal server dell’IP falso (vittima)</li>
+                    <li><b>Collaborativo</b>= l’attaccante riesce a intercettare i numeri di sequenza dei pacchetti per stabilire una comunicazione e fingersi un altro utente a tutti gli effetti</li>
+                </ul>
+                <p>Questo tipo di attacco, in genere, è usato principalmente come mezzo per poter commettere atti più complessi come ingannare i sistemi di autentificazione, oppure usare il sistema non-collaborativo per effettuare un attacco DDos e permettere all’attaccante di nascondere la propria identità </p>
+            
+                <pre>
+                    <code class="language-css">
+    public class IPSpoofingSimulation {
+
+    // Simula invio di un pacchetto con IP falsificato
+    public static void sendPacket(String realIP, String fakeIP) {
+        System.out.println("IP reale mittente: " + realIP);
+        System.out.println("IP mostrato al server: " + fakeIP);
+        System.out.println("Pacchetto inviato con identità falsificata\n");
+    }
+
+    public static void main(String[] args) {
+
+        System.out.println("Simulazione IP Spoofing avviata...\n");
+
+        String realIP = "192.168.1.10";
+        String fakeIP = "10.0.0.5";
+
+        sendPacket(realIP, fakeIP);
+    }
+}
+                    </code>
+                </pre>
+            </div>
+
+            <div class="man" id="man">
+                <h4>Man in the Middle</h4>
+
+                <p>L’attacco <b>Man in the Middle</b> è un tipo di intercettazione con cui un malintenzionato si inserisce segretamente nella comunicazione tra le due parti che tentano di comunicare direttamente tra loro</p>
+                <p>Affinchè l’attacco abbia successo, l’hacker deve riuscire a dirottare il traffico e ad entrare in possesso della chiave pubblica di mittente/destinatario per potersi fingere uno dei due</p>
+                <ul>
+                    <li><b>Intercettazione</b>= l’attaccante si posiziona all’interno della rete per far si che i dati passino da lui prima di giungere a destinazione</li>
+                    <li><b>Decifrazione</b>= l’attaccante, ottenuta la chiave pubblica, riesce a decifrare il messaggio ed eventualmente manipolarlo (controllo)</li>
+                </ul>
+                <p>L’hacker può inserirsi all’interno della comunicazione con diverse metodologie, per esempio, facendo passare tutto il traffico di una rete sul suo pc, irrompendo nei server DNS per reindirizzare la vittima a un sito clone o creando punti di accesso illegittimi e facendoli passare come reali </p>
+            
+                <pre>
+                    <code class="language-css">
+    public class MitMSimulation {
+
+    // Simula l'utente che invia un messaggio
+    public static String userSend() {
+        return "Password: 1234";
+    }
+
+    // Attaccante intercetta e modifica
+    public static String attackerIntercept(String message) {
+        System.out.println("Attaccante intercetta: " + message);
+
+        String modified = "Password: **** (modificata)";
+        System.out.println("Attaccante modifica il messaggio");
+
+        return modified;
+    }
+
+    // Server riceve il messaggio
+    public static void serverReceive(String message) {
+        System.out.println("Server riceve: " + message);
+    }
+
+    public static void main(String[] args) {
+
+        System.out.println("Simulazione Man-in-the-Middle avviata...\n");
+
+        String message = userSend();
+        String intercepted = attackerIntercept(message);
+        serverReceive(intercepted);
+    }
+}
+                    </code>
+                </pre>
+            </div>
+
+            <div class="tear" id="tear">
+                <h4>Teardrop</h4>
+
+                <p><b>Teardrop</b> è un tipo di attacco divenuto famoso negli anni 90 perché sfruttava un bug specifico nella gestione della rete di alcuni sistemi operativi tra cui Windows e Linux. Oggi, questo tipo di attacco è considerato obsoleto, ma è importante da ricordare poiché gettò le basi per quella che è la moderna cybersicurezza</p>
+                <p>File di grandi dimensioni, vengono suddivisi in pacchetti che vengono riassemblati tramite campo offset che indicava quali e quanti byte quel pacchetto conteneva</p>
+                <p>L’attaccante teardrop, malformava questi pacchetti sovrapponendo diversi valori di offset e mandando in tilt il sistema operativo che non sapeva come gestire la situazione. Non riuscendo a risolvere il conflitto, portava spesso alla famosissima Schermata Blu (BSOD)</p>
+            
+                <img src="Schermata-2016-05-14-alle-10.41.22.jpg">
+            </div>
+            
+            <div class="difesa" id="difesa">
+                <h4>Come difenderci?</h4>
+
+                <p>Così come esistono gli attacchi, ovviamente esistono anche le difese che possono essere di diversa forma e tipo. Una cosa importante da ricordare, è che non bisogna pensare alla difesa come un singolo software in grado di difenderci da tutto, ma più che altro come un sistema a “cipolla”, fatto da più strati di protezione per renderla più sicura, affidabile e difficile da penetrare e aggirare</p>
+                <p>Questi metodi di difesa, infatti, se combinati tra loro, possono diventare un vero e proprio fortino, estremamente complicato da abbattere. Alcune delle metodologie più usate ed efficaci sono:</p>
+                <ul>
+                    <li>Firewall</li>
+                    <li>Antivirus </li>
+                    <li>Honeypot</li>
+                    <li>Segmentazione di rete</li>
+                    <li>Aggiornamenti costanti</li>
+                </ul>
+            </div>
+
+            <div class="firewall" id="firewall">
+                <h4>Firewall</h4>
+
+                <img src="firewall.jpg">
+
+                <p>Un <b>firewall</b>, può essere definito come un vero e proprio analizzatore di pacchetti che opera a diversi livelli della pila ISO/OSI. Il suo compito principale, è quello di ispezionare il traffico di rete e confrontare i pacchetti che viaggiano in essi con un set di “regole”, date dalle ACL (Access Control List)</p>
+                <p>Esistono due tipologie di Firewall:</p>
+                <ul>
+                    <li><b>Stateless</b>= forma più primitiva, analizza i pacchetti senza conoscere il contesto analizzando i socket e il protocollo. Non capisce però se il pacchetto fa parte di una sessione legittima o meno</li>
+                    <li><b>Stateful</b>= tiene traccia dello stato delle connessioni attive all’interno di una State Table. Memorizza le richieste di un utente permettendo quindi il riconoscimento delle connessioni future. Chiude tutte le porte non necessarie allo scambio</li>
+                </ul>
+                <p>La configurazione di un firewall può avvenire sia tramite server apposito, che tramite router </p>
+                <p>Blocca tutto il traffico in entrata e in uscita come impostazione base. Sarà compito delle ACL creare le eccezioni per il passaggio di determinati pacchetti. Quando questi pacchetti arrivano, il firewall scorre la lista delle eccezioni e se trova quella corrispondente, esegue l’azione e smette di cercare</p>
+                <p>Nonostante la loro potenza, i firewall hanno dei punti ciechi, infatti, una regola errata o troppo permissiva può creare delle enormi falle di sicurezza e se il firewall non è in grado di decifrare il traffico criptato, viene facile nascondere malware all’interno di connessioni apparentemente sicure</p>
+                <p>Parecchi firewall moderni, con il sistema di "Sandboxing", nel caso vedessero un file sospetto, esso viene congelato ed eseguito su una virtual machine isolata per studiare il suo comportamento e poterlo rilasciare evenualmente all'utente</p>
+            </div>
+
+            <div class="antivirus" id="antivirus">
+                <h4>Antivirus</h4>
+                <img src="antiviurus.webp">
+
+                <p>Se i firewall impediscono l’entrata di file infetti nel pc, gli <b>antivirus</b> hanno il compito di operare contro i file malevoli in caso riescano a passare dallo strato di sicurezza spiegato precedentemente. Un antivirus moderno non si limita a scansionare i file, ma utilizza una vasta gamma di tecnologie per rilevare e neutralizzare codici malevoli</p>
+                <p>Possono funzionare sia tramite firme digitali, quindi il codice di un file viene verificato e poi confrontato con un enorme database di firme note per verificare la presenza di malware, oppure tramite analisi euristica o comportamentale dove vengono cercati codici tipici di malware e monitorati i sistemi in tempo reale</p>
+                <p>Queste difese, gli hacker possono provare a romperle in diversi modi:</p>
+                <ul>
+                    <li><b>Polimorfismo</b>= cambia il proprio codice ogni volta che si replica generando quindi una firma digitale differente </li>
+                    <li><b>Offuscamento</b>= fa vivere il codice solo sulla RAM sfruttando strumenti legittimi del sistema per eseguire i comandi. Così facendo, la scansione diventa inutile ed occorre un monitoraggio dei processi in tempo reale</li>
+                </ul>
+            </div>
+
+            <div class="honeypot" id="honeypot">
+                <h4>Honeypot</h4>
+                <img src="Honeypot-in-cybersecurity.png">
+
+                <p>Un <b>honeypot</b>, si può considerare come una vera e propria trappola digitale, creata appositamente per essere attaccata. Infatti, non contiene nessun dato reale ma si preoccupa solo ed unicamente di essere violato, monitorato e studiato</p>
+                <p>Funziona tramite principio del traffico zero, quindi qualsiasi interazione con esso, è considerata in automatico come sospetta o malevola poiché il sistema non possiede utenti legittimi</p>
+                <p>Gli honeypot possono essere sia molto semplici (es. riproduzione di un sito web), o molto complessi come dei veri e propri sistemi operativi spesso riprodotti su macchine virtuali. Nel primo caso, un’attaccante esperto è in grado di capire immediatamente la trappola, nel secondo, se l’hacker prende il controllo totale della macchina attaccata, si corre il rischio reale che riesca a compromettere la rete vera e propria: richiede un isolamento perfetto (honeywall</p>
+                <p>Ma perché un’azienda dovrebbe farsi attaccare di proposito? Sia per far perdere tempo e risorse all’attaccante, sia per poter catturare nuovi malware e studiare le tattiche di gruppi di hacker specifici</p>
+            </div>
+            
+            <div class="segmentazione" id="segmentazione">
+                <h4>Segmentazione di Rete</h4>
+                <img src="segmentazione-di-rete-in-informatica.webp">
+
+                <p>La <b>segmentazione di rete</b> si basa sulla suddivisione di una rete informatica in sotto-reti più piccole e isolate (segmenti)</p>
+                <p>La segmentazione, può essere l’equivalente della costruzione di porte blindate tra vari uffici, ognuna con diversi strati di sicurezza. L’obiettivo, è quello di evitare che un attaccante acceda all’intera infrastruttura limitando i danni ad un’unica zona</p>
+                <p>Le reti possono essere suddivise in base al livello di astrazione (VLAN o Subnetting), oppure in base alle aree:</p>
+                <ul>
+                    <li><b>DMZ (Demilitarized Zone)</b>= zona intermedia esposta a internet che ospita i server web. Se un server viene bucato, l’hacker rimane comunque bloccato fuori dalla rete aziendale</li>
+                    <li><b>Management Plane</b>= rete a cui possono accedere solo gli amministratori di sistema per la configurazione di switch e server (rete di gestione)</li>
+                    <li><b>Rete Guest</b>= isolato e visitabile solo dai visitatori che permette l’accesso ad internet proibendo qualunque comunicazione coi dispositivi aziendali</li>
+                    <li><b>Area ioT</b>= Stampanti, telecamere e qualunque altro dispositivo smart sono spesso vulnerabili; vengono isolati in una VLAN dedicata evitando che diventino punti d’ingresso per la rete principale</li>
+                </ul>
+                <p>Questo sistema, evita la propagazione di malware all’interno dell’intera architettura di rete migliorando inoltre le performance e riducendo il traffico di dati in broadcast. Inoltre, molti standard di sicurezza, proibiscono di mantenere determinati tipi di dati sensibili lontani dalle reti aziendali</p>
+            </div>
+
+            <div class="aggiornamenti" id="aggiornamenti">
+                <h4>Aggiornamenti Costanti</h4>
+                <img src="aggiornamenti-computer.png">
+                
+                <p>L’<b>aggiornamento costante</b>, è una delle pratiche più importanti nella cybersecurity, poiché la sicurezza di un sistema non è mai definitiva: nuove minacce e vulnerabilità emergono costantemente</p>
+                <p>Consiste nel mantenimento degli aggiornamenti più recenti di software, sistemi applicativi ed applicazioni per una continuità delle versioni più aggiornate di patch di sicurezza rilasciate dagli sviluppatori</p>
+                <p>Il processo per la correzione è semplice:</p>
+                <ol>
+                    <li>Si individua la vulnerabilità</li>
+                    <li>Si sviluppa una patch</li>
+                    <li>Viene distribuita</li>
+                    <li>Viene installata dagli utenti e se ciò non viene fatto, si lascia aperta una possibile porta di ingresso</li>
+                </ol>
+                <p>Comporta una maggior protezione contro attacchi remoti, riduzione di vulnerabilità, migliori prestazioni e stabilità del sistema con compatibilità per nuove tecnologie</p>
+            </div>
+
+            <div class="siem" id="siem">
+                <h4>SIEM, SOC e CERT</h4>
+
+                <p>Se fino ad adesso si è parlato di “strumenti” per la difesa di sistemi informatici, con <b>SIEM</b>, <b>SOC</b> e <b>CERT</b> si entra nell’ambito della gestione e dell’organizzazione. Essi, si possono definire come il cervello (SIEM), la centrale operativa (SOC) e la squadra di emergenza della sicurezza informatica (CERT)</p>
+                <br>
+
+                <h3>SIEM</h3>
+                <p>Il <b>SIEM</b> (Security Information and Event Management), è un software che raccoglie i registri delle attività (log), da ogni angolo della rete: firewall, antivirus, computer, server e database</p>
+                <p>Il SIEM legge tutti i dati raccolti, li mette in ordine e cerca di trovare i collegamenti che potrebbero far pensare a un probabile attacco</p>
+                <br>
+
+                <h3>SOC</h3>
+                <p>Il <b>SOC</b> (Security Operation Center), non è un software come il SIEM, ma un luogo fisico e virtuale in cui lavora un team di esperti h24 per monitorare la sicurezza</p>
+                <p>Gli addetti, infatti, monitorano su schermo diversi tipi di segnali che arrivano dal SIEM analizzando gli allarmi e verificando se sono rischi reali o falsi positivi. Controllano inoltre che tutte le difese funzionino correttamente</p>
+                <br>
+
+                <h3>CERT</h3>
+                <p>Il <b>CERT</b> (Computer Emergency Response Team), corrisponde al gruppo di specialisti che interviene quando l’attacco è avvenuto con successo: entra in azione quando la situazione diventa critica e necessita di intervento</p>
+                <p>Di fatto, blocca l’attacco in corso, capisce il metodo di entrata dell’attacco hacker ed aiuta a ripristinare il sistema e a recuperare i dati trafugati. Se l’attacco è di grandi proporzioni, isola i computer infetti per salvare il resto dell’azienda</p>
+            </div>
+
+            <div class="incident" id="incident">
+                <h4>Incident Response</h4>
+                <img src="Ciclo-di-vita-dellIncident-Response-1024x523.jpg">
+
+                <p>Nel contesto della cybersecurity, l'<b>Incident Response</b>, corrisponde al processo organizzato con cui si gestisce un incidente informatico per limitarne i danni, risolverli e riportare il sistema alla normalità</p>
+                <p>Questi incidenti possono corrispondere ad attacchi malware, furto di dati, blocco di servizi o accessi non autorizzati. Il suo obiettivo, oltre a quello di risolvere il problema, è quello di capire cosa sia successo, contenere la minaccia ed evitare che si ripeta</p>
+                <p>Attraversa più fasi:</p>
+                <ul>
+                    <li><b>Preparazione</b>= definisce strumenti, procedure di emergenza e ruoli prima che avvenga l’attacco attraverso backup, piani di emergenza e sistemi di monitoraggio</li>
+                    <li><b>Identificazione</b>= individua l’incidente, analizza cosa stia accadendo e quantifica la sua gravità verificando quali siano i sistemi coinvolti</li>
+                    <li><b>Contenimento</b>= limita la diffusione di un problema isolando il dispositivo, bloccando accessi sospetti ed interrompendo connessioni malevole</li>
+                    <li><b>Eradicazione</b>= viene eliminata la causa dell’incidente rimuovendo il malware e chiudendo le vulnerabilità</li>
+                    <li><b>Recupero</b>= viene ripristinato il normale funzionamento del sistema con il recupero dei dati e il riavvio del servizio</li>
+                    <li><b>Analisi finale</b>= l’incidente viene studiato per poter migliorare le difese future; si cerca di capire l’avvenimento e come correggere l’errore</li>
+                </ul>
+            </div>
+
+            <div class="nist" id="nist">
+                <h4>NIST Cybersecurity Framework</h4>
+                <img src="NIST-Cybersecurity-Framework-.jpg">
+
+                <p>Il <b>NIST Cybersecurity Framework</b> è un modello sviluppato dal National Institute of Standard and Tecnology per aiutare aziende, enti ed organizzazioni per gestire la sicurezza informatica in modo strutturato</p>
+                <p>Non è né un software né uno strumento tecnico, ma una guida strategica che aiuta a proteggere sistemi, reti e dati riducendo i rischi. L’idea di base è molto semplice, infatti gli attacchi oltre ad essere bloccati, devono essere preveduti, rilevati e gestiti </p>
+                <p>Il framework è diviso in 6 funzioni fondamentali che rappresentano il ciclo completo della sicurezza:</p>
+                <ul>
+                    <li><b>Governance</b>= definisce regole, responsabilità e strategie di sicurezza stabilendo anche quali rischi accettare o ridurre</li>
+                    <li><b>Identify</b>=identifica ciò che deve essere protetto come dati o dispositivi individuando rischi e vulnerabilità</li>
+                    <li><b>Protect</b>= è la fase della protezione attiva e comprende tutti i diversi sistemi di sicurezza come firewall, crittografia, antivirus, password ecc.</li>
+                    <il><b>Detect</b>= individua rapidamente problemi o attacchi in corso tramite monitoraggio continuo e log di sistema</il>
+                    <li><b>Respond</b>= è la vera e propria risposta all’incidente e si occupa di isolare il sistema infetto e bloccare l’attacco</li>
+                    <li><b>Recover</b>= fase finale del ripristino, recupera i dati, ripristina i servizi e migliora le difese cercando di tornare alla normalità il prima possibile</li>
+                </ul>
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+
+
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+</html>
